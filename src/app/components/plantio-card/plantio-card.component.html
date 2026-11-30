@@ -1,0 +1,74 @@
+<article
+  class="plantio-card"
+  [attr.aria-label]="especie().nome + ' em ' + plantio().localizacao"
+>
+  <div class="card-art" [style.background]="especie().cor">
+    <span class="status-tag" [class.done]="plantio().status === 'realizado'">
+      <app-icon
+        [name]="plantio().status === 'realizado' ? 'check' : 'calendar'"
+      />
+      {{ plantio().status === "realizado" ? "Realizado" : "Planejado" }}
+    </span>
+    <img
+      [src]="especie().imagem"
+      [alt]="especie().descricaoImagem"
+      loading="lazy"
+      width="280"
+      height="200"
+      [class.generic-art]="especie().id !== 'jacaranda-mimoso'"
+    />
+    <span class="art-caption">{{
+      especie().id === "jacaranda-mimoso"
+        ? "Ilustração conceitual"
+        : "Desenho botânico genérico"
+    }}</span>
+  </div>
+  <div class="card-copy">
+    @if (plantio().exemplo) {
+      <span class="example-tag">Exemplo do Floresce Conquista</span>
+    }
+    <h3>{{ especie().nome }}</h3>
+    <p class="card-detail">
+      <app-icon name="pin" /> <span>{{ plantio().localizacao }}</span>
+    </p>
+    <p class="card-detail">
+      <app-icon name="calendar" />
+      <span
+        >{{
+          plantio().status === "realizado" ? "Plantado em" : "Planejado para"
+        }}
+        {{
+          plantio().dataConclusao || plantio().data | date: "dd/MM/yyyy"
+        }}</span
+      >
+    </p>
+    @if (plantio().observacao) {
+      <p class="card-note">{{ plantio().observacao }}</p>
+    }
+  </div>
+  <div class="card-actions">
+    @if (plantio().status === "planejado") {
+      <button
+        class="button small secondary"
+        type="button"
+        (click)="concluir.emit(plantio().id)"
+      >
+        <app-icon name="check" /> Concluir hoje
+      </button>
+    } @else {
+      <span class="completed-caption"
+        ><app-icon name="tree" /> Mais verde na cidade</span
+      >
+    }
+    <button
+      class="icon-button remove-button"
+      type="button"
+      [attr.aria-label]="
+        'Remover ' + especie().nome + ' em ' + plantio().localizacao
+      "
+      (click)="remover.emit(plantio().id)"
+    >
+      <app-icon name="trash" />
+    </button>
+  </div>
+</article>

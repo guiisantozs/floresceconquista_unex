@@ -1,0 +1,12 @@
+/node_modules/
+/dist/
+/.angular/
+/out-tsc/
+/outputs/
+/.npm-cache/
+/.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

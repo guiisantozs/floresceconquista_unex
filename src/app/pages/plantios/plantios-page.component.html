@@ -1,0 +1,273 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">
+      <span class="tiny-line"></span> SEU CADERNO DE ARBORIZAÇÃO
+    </p>
+    <h1>Meus plantios<span class="green-period">.</span></h1>
+    <p class="lead">Uma árvore de cada vez. Uma Conquista mais verde.</p>
+  </div>
+  <button class="button primary" type="button" (click)="abrirFormulario()">
+    <app-icon name="plus" /> Cadastrar plantio
+  </button>
+</section>
+
+@if (service.exemplos() > 0) {
+  <p class="examples-notice">
+    <app-icon name="tree" />
+    <span
+      >Seu caderno inclui exemplos baseados nos plantios reais do Floresce
+      Conquista. Eles participam dos indicadores e você pode removê-los quando
+      quiser.</span
+    >
+  </p>
+}
+
+<section class="stats-grid" aria-label="Resumo dos plantios">
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="list" /></span
+    ><span class="stat-label">Total de registros</span
+    ><strong data-testid="total">{{ service.total() }}</strong
+    ><span class="stat-foot">Histórias no seu caderno</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="tree" /></span
+    ><span class="stat-label">Árvores plantadas</span
+    ><strong data-testid="realizados">{{ service.realizados() }}</strong
+    ><span class="stat-foot">Plantios já realizados</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="calendar" /></span
+    ><span class="stat-label">Plantios planejados</span
+    ><strong data-testid="planejados">{{ service.planejados() }}</strong
+    ><span class="stat-foot">Próximos passos verdes</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="leaf" /></span
+    ><span class="stat-label">Espécies registradas</span
+    ><strong data-testid="especies">{{ service.especiesRegistradas() }}</strong
+    ><span class="stat-foot">Diferentes espécies no caderno</span>
+  </div>
+</section>
+
+<section class="garden-banner" aria-label="Convite à arborização">
+  <div class="garden-copy">
+    <p class="eyebrow">DO PLANEJAMENTO À PRIMEIRA SOMBRA</p>
+    <h2>O futuro da cidade<br />também passa pelas suas mãos.</h2>
+    <p>
+      Registre seus plantios, acompanhe cada conquista<br
+        class="desktop-break"
+      />
+      e cultive o hábito de cuidar.
+    </p>
+    <a routerLink="/impacto" class="text-link"
+      >Acompanhar meu impacto <app-icon name="arrow"
+    /></a>
+  </div>
+  <div class="garden-art">
+    <img
+      src="assets/jacaranda-cena.png"
+      alt="Cena ilustrativa de pessoas sob um jacarandá florido"
+      width="530"
+      height="353"
+    /><span>Ilustração conceitual do acervo Floresce Conquista</span>
+  </div>
+</section>
+
+<section class="records-section" aria-labelledby="registros-heading">
+  <div class="section-toolbar">
+    <div class="section-title">
+      <h2 id="registros-heading">Seu jardim começa aqui</h2>
+      <span class="count-pill">{{ service.total() }}</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar plantios">
+      <button
+        type="button"
+        [class.selected]="filtro() === 'todos'"
+        [attr.aria-pressed]="filtro() === 'todos'"
+        (click)="filtro.set('todos')"
+      >
+        Todos
+      </button>
+      <button
+        type="button"
+        [class.selected]="filtro() === 'planejado'"
+        [attr.aria-pressed]="filtro() === 'planejado'"
+        (click)="filtro.set('planejado')"
+      >
+        Planejados
+      </button>
+      <button
+        type="button"
+        [class.selected]="filtro() === 'realizado'"
+        [attr.aria-pressed]="filtro() === 'realizado'"
+        (click)="filtro.set('realizado')"
+      >
+        Realizados
+      </button>
+    </div>
+  </div>
+  <p class="action-message" role="status">{{ mensagem() }}</p>
+  <div class="plantios-grid">
+    @for (plantio of registrosFiltrados(); track plantio.id) {
+      <app-plantio-card
+        [plantio]="plantio"
+        (concluir)="concluir($event)"
+        (remover)="remover($event)"
+      />
+    } @empty {
+      <div class="empty-state">
+        <span class="empty-icon"><app-icon name="tree" /></span>
+        <h3>
+          {{
+            service.total() === 0
+              ? "Toda floresta começa com uma árvore."
+              : "Nenhum plantio neste filtro."
+          }}
+        </h3>
+        <p>
+          {{
+            service.total() === 0
+              ? "Cadastre seu primeiro plantio e dê o próximo passo por uma cidade mais verde."
+              : "Veja todos os registros ou planeje seu próximo plantio."
+          }}
+        </p>
+        @if (service.total() === 0) {
+          <button
+            type="button"
+            class="button secondary"
+            (click)="abrirFormulario()"
+          >
+            <app-icon name="plus" /> Cadastrar meu primeiro plantio
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="button secondary"
+            (click)="filtro.set('todos')"
+          >
+            Ver todos os plantios
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<p class="local-note">
+  <app-icon name="device" /> Seu caderno fica salvo neste navegador. Use o mesmo
+  dispositivo para continuar.
+</p>
+
+<dialog
+  #formulario
+  class="plantio-dialog"
+  aria-labelledby="form-title"
+  (keydown)="conterFoco($event)"
+>
+  <div class="dialog-header">
+    <div>
+      <p class="eyebrow">UM NOVO COMEÇO</p>
+      <h2 id="form-title">Cadastrar plantio</h2>
+    </div>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Fechar formulário"
+      (click)="fecharFormulario()"
+    >
+      <app-icon name="close" />
+    </button>
+  </div>
+  <p class="dialog-intro">
+    Planeje uma nova árvore ou registre um plantio que já aconteceu.
+  </p>
+  <form #plantioForm="ngForm" (ngSubmit)="adicionar(plantioForm)">
+    <label for="especie">Espécie <span aria-hidden="true">*</span></label>
+    <select
+      id="especie"
+      name="especieId"
+      [(ngModel)]="novo.especieId"
+      required
+      #especieCampo="ngModel"
+      autofocus
+    >
+      <option value="" disabled>Selecione uma espécie</option>
+      @for (especie of especies; track especie.id) {
+        <option [value]="especie.id">{{ especie.nome }}</option>
+      }
+    </select>
+    @if (especieCampo.invalid && especieCampo.touched) {
+      <p class="field-error">Selecione a espécie da árvore.</p>
+    }
+    <label for="localizacao"
+      >Localização <span aria-hidden="true">*</span></label
+    >
+    <input
+      id="localizacao"
+      name="localizacao"
+      [(ngModel)]="novo.localizacao"
+      required
+      maxlength="160"
+      pattern=".*\S.*"
+      placeholder="Ex.: Quintal de casa, bairro Candeias"
+      #localCampo="ngModel"
+    />
+    @if (localCampo.invalid && localCampo.touched) {
+      <p class="field-error">Informe onde será ou foi realizado o plantio.</p>
+    }
+    <div class="form-row">
+      <div>
+        <label for="data">Data <span aria-hidden="true">*</span></label
+        ><input
+          id="data"
+          type="date"
+          name="data"
+          [(ngModel)]="novo.data"
+          required
+          min="1900-01-01"
+          [max]="novo.status === 'realizado' ? hoje : '9999-12-31'"
+          #dataCampo="ngModel"
+        />
+        @if (dataCampo.invalid && dataCampo.touched) {
+          <p class="field-error">Informe a data do plantio.</p>
+        }
+      </div>
+      <div>
+        <label for="status">Situação <span aria-hidden="true">*</span></label
+        ><select id="status" name="status" [(ngModel)]="novo.status" required>
+          <option value="planejado">Planejado</option>
+          <option value="realizado">Já realizado</option>
+        </select>
+      </div>
+    </div>
+    <label for="observacao"
+      >Observação <span class="optional">opcional</span></label
+    >
+    <textarea
+      id="observacao"
+      name="observacao"
+      [(ngModel)]="novo.observacao"
+      maxlength="500"
+      rows="3"
+      placeholder="Um lembrete de cuidado ou um detalhe dessa história..."
+    ></textarea>
+    <p class="form-hint">
+      Os campos com * são obrigatórios. Ao concluir um plano, a data de
+      realização será o dia da conclusão.
+    </p>
+    @if (erro()) {
+      <p class="field-error" role="alert">{{ erro() }}</p>
+    }
+    <div class="dialog-actions">
+      <button
+        class="button secondary"
+        type="button"
+        (click)="fecharFormulario()"
+      >
+        Cancelar</button
+      ><button class="button primary" type="submit">
+        <app-icon name="plus" /> Salvar plantio
+      </button>
+    </div>
+  </form>
+</dialog>

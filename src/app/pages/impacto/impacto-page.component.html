@@ -1,0 +1,153 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">
+      <span class="tiny-line"></span> CUIDAR TAMBÉM É ACOMPANHAR
+    </p>
+    <h1>Seu impacto, em crescimento<span class="green-period">.</span></h1>
+    <p class="lead">
+      Cada plantio realizado é um passo que merece ser celebrado.
+    </p>
+  </div>
+  <a routerLink="/plantios" class="button secondary"
+    >Meus plantios <app-icon name="arrow"
+  /></a>
+</section>
+
+<section class="stats-grid impact-stats" aria-label="Indicadores de impacto">
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="tree" /></span
+    ><span class="stat-label">Árvores plantadas</span
+    ><strong data-testid="impacto-realizados">{{ service.realizados() }}</strong
+    ><span class="stat-foot">Somente plantios realizados</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="leaf" /></span
+    ><span class="stat-label">Espécies plantadas</span
+    ><strong data-testid="impacto-especies">{{
+      service.especiesPlantadas()
+    }}</strong
+    ><span class="stat-foot">Diversidade dos plantios realizados</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><app-icon name="check" /></span
+    ><span class="stat-label">Plantios concluídos</span
+    ><strong data-testid="impacto-percentual"
+      >{{ service.percentualConcluido()
+      }}<span class="stat-unit">%</span></strong
+    ><span class="stat-foot"
+      >{{ service.realizados() }} de {{ service.total() }} registros no
+      caderno</span
+    >
+  </div>
+</section>
+
+<div class="impact-layout">
+  <section class="goal-panel" aria-labelledby="meta-heading">
+    <p class="eyebrow">SEU PRÓXIMO HORIZONTE</p>
+    <h2 id="meta-heading">Uma meta para florescer.</h2>
+    <p>Transforme sua vontade de cuidar em um objetivo possível.</p>
+    <div class="goal-numbers">
+      <strong
+        >{{ service.realizados() }}<span> / {{ service.meta() }}</span></strong
+      ><span>árvores plantadas</span>
+    </div>
+    <div class="progress-heading">
+      <span>Progresso da sua meta</span
+      ><strong data-testid="meta-percentual">{{ service.progresso() }}%</strong>
+    </div>
+    <progress
+      [value]="service.progresso()"
+      max="100"
+      aria-label="Progresso da meta pessoal"
+    >
+      {{ service.progresso() }}%
+    </progress>
+    <p class="goal-feedback">
+      {{
+        service.realizados() >= service.meta()
+          ? "Meta alcançada! Continue cuidando e escolha um novo horizonte."
+          : "Faltam " +
+            (service.meta() - service.realizados()) +
+            " árvores para alcançar sua meta."
+      }}
+    </p>
+    <form
+      #metaForm="ngForm"
+      (ngSubmit)="salvarMeta(metaForm)"
+      class="goal-form"
+    >
+      <label for="meta">Minha meta de arborização</label>
+      <div class="goal-form-row">
+        <input
+          id="meta"
+          type="number"
+          name="meta"
+          [(ngModel)]="meta"
+          min="1"
+          max="10000"
+          step="1"
+          required
+          #metaCampo="ngModel"
+        /><button type="submit" class="button primary">Salvar meta</button>
+      </div>
+      <p class="form-hint">De 1 a 10.000 árvores, no seu próprio ritmo.</p>
+      @if (metaCampo.invalid && metaCampo.touched) {
+        <p class="field-error">Informe uma meta entre 1 e 10.000 árvores.</p>
+      }
+      @if (erro()) {
+        <p class="field-error" role="alert">{{ erro() }}</p>
+      }
+      <p class="action-message" role="status">{{ mensagem() }}</p>
+    </form>
+  </section>
+  <aside class="impact-illustration">
+    <img
+      src="assets/jacaranda-arvore.png"
+      alt="Ilustração conceitual de um jacarandá florido"
+      width="440"
+      height="440"
+    />
+    <p>
+      O que a gente planta hoje<br /><strong>muda o caminho de amanhã.</strong>
+    </p>
+    <span class="art-caption">Ilustração conceitual do acervo original</span>
+  </aside>
+</div>
+
+<section class="impact-reading" aria-label="Sustentabilidade no dia a dia">
+  <article class="tip-panel">
+    <span class="reading-icon"><app-icon name="sun" /></span>
+    <p class="eyebrow">UM CUIDADO PARA LEVAR COM VOCÊ</p>
+    <h2>O plantio é só o começo.</h2>
+    <p>
+      Acompanhe a muda depois de plantar. Observe a umidade do solo, evite
+      desperdício de água e mantenha espaço livre ao redor do tronco. Procure
+      orientação local sobre a espécie e os cuidados adequados.
+    </p>
+  </article>
+  <article class="why-panel">
+    <p class="eyebrow">POR QUE ARBORIZAR?</p>
+    <h2>Uma cidade melhor para viver.</h2>
+    <p>
+      Árvores oferecem sombra, abrigam a biodiversidade e tornam os espaços de
+      convivência mais acolhedores. Planejar a arborização também significa
+      respeitar calçadas, redes elétricas e o espaço de crescimento de cada
+      espécie.
+    </p>
+    <a routerLink="/plantios" class="text-link"
+      >Voltar ao meu caderno <app-icon name="arrow"
+    /></a>
+  </article>
+</section>
+<p class="local-note">
+  <app-icon name="list" />
+  <span>
+    Indicadores calculados a partir do seu caderno.
+    @if (service.exemplos() > 0) {
+      Incluem {{ service.exemplos() }}
+      {{ service.exemplos() === 1 ? "exemplo baseado" : "exemplos baseados" }}
+      nos plantios reais do Floresce Conquista.
+    }
+    Planos não contam como árvores plantadas.
+  </span>
+</p>
