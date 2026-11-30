@@ -30,7 +30,7 @@ Integrantes: **Guilherme Santos Oliveira** e **João Gustavo Marques**.
 | 20 | Funciona com `npm install` e `ng serve`? | Atendido | `package.json` inclui o CLI local e `angular.json` define `serve`. O terminal precisa localizar o CLI para o comando direto `ng serve`; `npx ng serve` e `npm start` usam a cópia local sem instalar globalmente. A instalação e a inicialização são verificadas na cópia limpa. |
 | 21 | `ng build` funciona sem erros? | Atendido | `angular.json` define o build de produção e o caminho de saída. `npm run build` executa `ng build`; a compilação e o orçamento do bundle são verificados na cópia limpa. |
 | 22 | Há credenciais ou informações privadas no código? | Atendido | A busca nos arquivos candidatos ao Git não encontrou tokens, chaves privadas, JWTs, arquivos `.env`, configurações de conta ou caminhos pessoais. Os nomes da dupla foram incluídos por solicitação expressa; os exemplos usam somente dados públicos e não importam contas ou IDs pessoais. A conclusão se limita aos padrões e arquivos examinados. |
-| 23 | Está preparado para repositório GitHub independente? | Atendido | Repositório próprio `floresce-conquista-academico`, branch `main`, com commit inicial usando a identidade Git já configurada, sem histórico importado ou coautorias inventadas. `.gitignore` exclui dependências, dados de teste, caches e ambientes. Nenhum remoto foi configurado e nenhum push foi realizado. |
+| 23 | Está preparado para repositório GitHub independente? | Atendido | Repositório próprio `floresce-conquista-academico`, branch `main`, com commit inicial usando a identidade Git já configurada, sem histórico importado ou coautorias inventadas. `.gitignore` exclui dependências, dados de teste, caches e ambientes. O remoto `origin` aponta para o repositório autorizado `guiisantozs/floresceconquista_unex`. |
 | 24 | Está preparado para deploy Vercel independente? | Dispensado | O escopo final solicitado exige somente código-fonte no GitHub e execução local. `vercel.json` e `.vercelignore` foram removidos da edição acadêmica. Não há deploy a realizar. |
 | 25 | O original permanece intacto? | Atendido | Comparação SHA-256 dos 15.835 arquivos originais e `git status` sem alterações. Nenhum arquivo original foi usado como destino de escrita; instalação, compilação e testes ocorrem na edição acadêmica ou na cópia temporária. |
 
@@ -53,22 +53,17 @@ Os pontos prioritários para os comentários da dupla são `PlantioService.salva
 - A configuração e a lista de exclusões da Vercel foram retiradas porque a entrega será pelo GitHub com execução local. `package-lock.json`, fontes, assets e configurações Angular foram mantidos.
 - Não havia arquivos herdados desnecessários para excluir. Não foram apagados recursos legais ou evidências de testes.
 
-## Como publicar no GitHub, após autorização
+## Repositório no GitHub
 
-O commit inicial foi preparado localmente com a identidade Git já configurada, sem importar o histórico do original. Na pasta acadêmica, confira o estado do repositório:
-
-```bash
-git status
-git log -1 --oneline
-```
-
-Crie um repositório vazio chamado `floresce-conquista-academico` na sua conta, sem inicializar README ou licença pelo GitHub, e use a URL real fornecida pelo serviço:
+O responsável autorizou o envio ao repositório [guiisantozs/floresceconquista_unex](https://github.com/guiisantozs/floresceconquista_unex). O histórico foi criado de forma independente, com a identidade Git já configurada. Para baixar e executar:
 
 ```bash
-git remote add origin URL_REAL_DO_REPOSITORIO
-git push -u origin main
+git clone https://github.com/guiisantozs/floresceconquista_unex.git
+cd floresceconquista_unex
+npm install
+ng serve
 ```
 
-O texto `URL_REAL_DO_REPOSITORIO` deve ser substituído, não é um endereço sugerido. Depois, acrescente o link no README e no PDF da dupla. Nenhum comando de envio foi executado. O professor poderá baixar o código, instalar com `npm install` e executar com `ng serve`, usando o CLI no PATH, ou `npx ng serve` com o CLI local.
+O comando `ng serve` exige o CLI no PATH; sem CLI global, use `npx ng serve` ou `npm start`. O endereço acima já consta no README e deve ser incluído pela dupla no PDF da atividade.
 
-Não é necessário realizar deploy. Nenhuma conta, domínio ou configuração externa foi alterada.
+O envio autorizado se limita ao código-fonte no GitHub. Não é necessário realizar deploy, e nenhuma configuração da Vercel foi alterada.

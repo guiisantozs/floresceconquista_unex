@@ -13,7 +13,7 @@ Escolhemos essa temática por permitir trabalhar um problema próximo da nossa c
 
 - **Projeto oficial:** [Floresce Conquista](https://floresce-conquista.vercel.app).
 - **Versão acadêmica:** executada localmente. A entrega será feita pelo código-fonte no GitHub, sem necessidade de hospedagem.
-- **Repositório acadêmico:** Git local independente, ainda sem link no GitHub.
+- **Repositório acadêmico:** [guiisantozs/floresceconquista_unex](https://github.com/guiisantozs/floresceconquista_unex).
 
 Este texto está pronto para a dupla revisar e personalizar. O PDF da atividade e os comentários explicativos exigidos pelo professor devem ser escritos com nossas próprias palavras.
 
@@ -78,4 +78,4 @@ O código está em `src/app/`, separado em `components`, `pages`, `models` e `se
 - [Testes executados e limitações](VALIDACAO.md).
 - [Trechos para estudo da persistência e roteiro de screenshots](docs/ESTUDO-E-CAPTURAS.md).
 
-A dupla ainda precisa revisar este texto, escrever seus comentários no código e produzir o PDF final. O repositório independente `floresce-conquista-academico` está preparado localmente para envio ao GitHub. Não é necessário publicar uma versão hospedada da aplicação.
+A dupla ainda precisa revisar este texto, escrever seus comentários no código e produzir o PDF final. O código-fonte da edição independente `floresce-conquista-academico` está no repositório GitHub indicado acima, chamado `floresceconquista_unex`. Não é necessário publicar uma versão hospedada da aplicação.

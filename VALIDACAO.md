@@ -48,7 +48,7 @@ Os resultados detalhados da suíte estão em `outputs/test-results.json` dentro 
 | Console e rede | Zero erros JavaScript e zero requisições externas durante os fluxos da suíte |
 | Credenciais | Nenhum indício nos fontes examinados; nenhum `.env`, token, configuração privada ou referência de execução à pasta original |
 | Assets reutilizados | Oito arquivos comparados por SHA-256, idênticos aos originais; sprite de ícones ampliado somente na cópia |
-| Git independente | Raiz própria, branch `main`, sem histórico importado, sem remoto e sem push |
+| Git independente | Raiz própria, branch `main`, sem histórico importado; remoto `origin` configurado para o repositório GitHub autorizado |
 
 ## Evidências locais
 
@@ -91,4 +91,4 @@ O README foi simplificado e contextualizado, os integrantes foram identificados 
 
 A entrega agora se limita ao repositório independente `floresce-conquista-academico` e à execução local. Foram atualizados `README.md`, `AUDITORIA.md` e este relatório, e removidos `vercel.json` e `.vercelignore`. O link oficial e a explicação da adaptação foram mantidos. Nenhum fonte da aplicação, asset, dependência ou configuração Angular foi alterado nessa etapa.
 
-O repositório tem 39 arquivos de entrega, branch `main` e commit inicial com a identidade Git já configurada. Não há remoto, push ou deploy. A instalação limpa e os nove grupos de testes registrados acima continuam correspondendo aos mesmos fontes de execução; a conferência final compara esses arquivos com a cópia testada.
+O repositório tem 39 arquivos de entrega, branch `main` e commit inicial com a identidade Git já configurada. O envio do código foi autorizado para [guiisantozs/floresceconquista_unex](https://github.com/guiisantozs/floresceconquista_unex), configurado como `origin`. A instalação limpa e os nove grupos de testes registrados acima continuam correspondendo aos mesmos fontes de execução; a conferência final compara esses arquivos com a cópia testada. Não há deploy da versão acadêmica.
